@@ -36,7 +36,7 @@ const STATIC_ROUTES = {
     "/about": {
         title: "About — Silicon Wat ℠ (Dharma)",
         description:
-            "Silicon Wat — the Dharma jewel of the Three Jewels. Khmer Tipiṭaka transcription and scripture alignment, building the Living Tipiṭaka substrate that grounds Miss Aquarius℠."
+            "Silicon Wat — the Dharma jewel of the Three Jewels, and a Cambodian alignment house: Khmer Tipiṭaka transcription, and the study of how values survive a break in the chain."
     }
 };
 

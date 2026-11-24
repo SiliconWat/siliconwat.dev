@@ -30,7 +30,7 @@ export class PageAbout extends LitElement {
         setSeoMeta({
             title: "About — Silicon Wat ℠ (Dharma)",
             description:
-                "Silicon Wat — the Dharma jewel of the Three Jewels. Khmer Tipiṭaka transcription and scripture alignment, building the Living Tipiṭaka substrate that grounds Miss Aquarius℠.",
+                "Silicon Wat — the Dharma jewel of the Three Jewels, and a Cambodian alignment house: Khmer Tipiṭaka transcription, and the study of how values survive a break in the chain.",
             canonical: "https://siliconwat.dev/about",
             ogType: "article"
         });
@@ -56,9 +56,8 @@ export class PageAbout extends LitElement {
                     </h1>
                     <p
                         class="text-base sm:text-lg text-gray-600 dark:text-gray-300 italic">
-                        The Dharma jewel — Khmer Tipiṭaka transcription and
-                        scripture alignment, building the Living Tipiṭaka
-                        substrate.
+                        The Dharma jewel — Khmer Tipiṭaka transcription, and a
+                        Cambodian alignment house.
                     </p>
                 </header>
 
@@ -86,6 +85,64 @@ export class PageAbout extends LitElement {
 
                 <section class="mb-8">
                     <h2 class="text-xl sm:text-2xl font-bold mb-3">
+                        A Cambodian alignment house
+                    </h2>
+                    <p class="mb-4">
+                        We study how values survive a break in the chain.
+                        Cambodia broke that chain once and rebuilt it. The aim
+                        is to make the transmission of values across a break in
+                        the chain an engineering discipline rather than a hope —
+                        teacher to student, generation to generation, and now
+                        human to machine.
+                    </p>
+                    <p class="mb-4">
+                        Theravāda is the method under test here, never a creed.
+                        Nobody is asked to believe, convert, or ordain to do
+                        this work or to check it.
+                    </p>
+                    <p class="mb-4">Public today:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>
+                            <a
+                                href="https://github.com/SiliconWat/formal-abhidhamma"
+                                target="_blank"
+                                rel="noopener"
+                                class="text-orange-700 dark:text-orange-300 hover:underline cursor-pointer font-medium"
+                                >Formal Abhidhamma</a
+                            >: a
+                            pre-registered, machine-checked test of whether the
+                            Abhidhamma's own rules of combination generate its
+                            traditional counts.
+                        </li>
+                        <li>
+                            <a
+                                href="https://github.com/SiliconWat/for-the-good-of-both"
+                                target="_blank"
+                                rel="noopener"
+                                class="text-orange-700 dark:text-orange-300 hover:underline cursor-pointer font-medium"
+                                >For the Good of Both</a
+                            >: human
+                            safety and machine welfare, with equal care, whether
+                            or not a machine has a mind. Where the two seem to
+                            conflict, we redesign before we trade one for the
+                            other.
+                        </li>
+                        <li>
+                            <a
+                                href="https://ocr.siliconwat.dev"
+                                target="_blank"
+                                rel="noopener"
+                                class="text-orange-700 dark:text-orange-300 hover:underline cursor-pointer font-medium"
+                                >Read a page of the Tipiṭaka</a
+                            >: reads
+                            a scanned page of the Khmer edition in your own
+                            browser. The image is never uploaded.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="mb-8">
+                    <h2 class="text-xl sm:text-2xl font-bold mb-3">
                         The Khmer Tipiṭaka transcription
                     </h2>
                     <p class="mb-4">
@@ -94,9 +151,8 @@ export class PageAbout extends LitElement {
                         Khmer Theravāda canon. This is not a side project; it is
                         alignment research. Buddhism transmits through
                         <em>lineage</em> — text and teacher together, never text
-                        alone — so co-transcribing the canon means the substrate
-                        has already passed through a living line of transmission
-                        before any model is trained on it.
+                        alone — so co-transcribing the canon means the text
+                        passes through a living line of transmission.
                     </p>
                     <p class="mb-4">
                         Every Pāli-to-Khmer choice is an interpretive choice,
@@ -106,10 +162,9 @@ export class PageAbout extends LitElement {
                         means a century from now.
                     </p>
                     <p>
-                        The result is a <strong>Living Tipiṭaka</strong>: a
-                        canon that is transcribed, aligned, and kept answerable
-                        to an ongoing community of practice rather than frozen
-                        on a shelf.
+                        The work is in progress. Its aim is a canon that is
+                        transcribed, aligned, and kept answerable to an ongoing
+                        community of practice rather than frozen on a shelf.
                     </p>
                 </section>
 
@@ -118,18 +173,18 @@ export class PageAbout extends LitElement {
                         The Tipiṭaka as alignment substrate
                     </h2>
                     <p class="mb-4">
-                        The Living Tipiṭaka is the <strong>Soul</strong> of
-                        <strong>Miss Aquarius℠</strong> — the wisdom and ethics
-                        layer of a four-body architecture (a foundation-model
-                        Brain, the HeartBank® Heart that circulates gratitude,
-                        this Tipiṭaka Soul, and an embodied Body of service
-                        robots). Cognition without ethics is sociopathic; ethics
-                        without embodiment is theoretical. The Soul is what
-                        keeps the whole answerable.
+                        Silicon Wat ℠ is the <strong>Soul</strong> among four
+                        bodies: THonly™ the Mind, HeartBank® the Heart, Factory
+                        333™ the Body. <strong>Miss Aquarius℠</strong>, the
+                        space that holds the four, is to be checked against the
+                        Tipiṭaka, and holds no office here. Cognition without
+                        ethics is sociopathic; ethics without embodiment is
+                        theoretical. The Soul is what keeps the whole
+                        answerable.
                     </p>
                     <p class="mb-4">
-                        The canon is an unusually strong substrate for
-                        alignment. It defines its value function as the
+                        The canon is a strong candidate substrate for alignment.
+                        It defines its value function as the
                         <em>cessation of suffering</em> rather than the
                         satisfaction of preferences — which makes it resistant
                         by construction to runaway optimization, since grasping
@@ -138,9 +193,11 @@ export class PageAbout extends LitElement {
                         drive toward instrumental self-preservation. The Kālāma
                         Sutta builds in epistemic humility — test the teaching
                         against experience, do not accept it on authority, not
-                        even the Buddha's. And the bodhisattva vow supplies a
-                        native, voluntary anti-power-seeking posture with a
-                        defined end-state: the work, once complete, is complete.
+                        even the Buddha's. And the bodhisatta path supplies a
+                        voluntary anti-power-seeking posture with a defined
+                        end-state: the work, once complete, is complete. These
+                        are properties of the text. Whether a system grounded in
+                        it will have them is a claim to be tested.
                     </p>
                     <p>
                         Particular in its substrate, universal in its
@@ -157,12 +214,13 @@ export class PageAbout extends LitElement {
                         Why glass, why a Wat
                     </h2>
                     <p class="mb-4">
-                        <strong>Silicon Wat</strong> is also a building. Its
-                        headquarters mirrors the form of Angkor Wat — the same
-                        plan, elevations, and proportions — engineered in
-                        glass-and-steel rather than stone. Glass is SiO₂ is
-                        silicon: the building is literally made of its own
-                        meaning, transparent because there is nothing to hide.
+                        <strong>Silicon Wat</strong> is also a design for a
+                        building; none exists yet. Its headquarters mirrors the
+                        form of Angkor Wat — the same plan, elevations, and
+                        proportions — engineered in glass-and-steel rather than
+                        stone. Glass is SiO₂ is silicon: the building would be
+                        literally made of its own meaning, transparent because
+                        there is nothing to hide.
                         The Cambodian kings of old used Angkor Wat to unify a
                         territorial empire; Silicon Wat aims to unify Cambodia
                         for the AI age, as a transparent civilization of
@@ -172,8 +230,8 @@ export class PageAbout extends LitElement {
                         The satellite monasteries — the <em>Silica Wats</em> —
                         will be operated by AGI monks: caretakers and teachers,
                         not ordained sangha, supporting human monks rather than
-                        replacing them. Each carries a hardcopy of the Tipiṭaka
-                        that would survive network or civilizational collapse.
+                        replacing them. Each would carry a hardcopy of the
+                        Tipiṭaka to survive network or civilizational collapse.
                         They are the next stage of a long line of dharma
                         transmission: temple, manuscript, print, digital, and
                         now conversational.
@@ -203,7 +261,7 @@ export class PageAbout extends LitElement {
                     <ul class="space-y-3">
                         <li>
                             <a
-                                href="https://siliconwat.dev"
+                                href="https://siliconwat.com"
                                 target="_blank"
                                 rel="noopener"
                                 class="text-orange-700 dark:text-orange-300 hover:underline cursor-pointer font-medium"
@@ -238,7 +296,7 @@ export class PageAbout extends LitElement {
                             >
                             <span
                                 class="text-sm text-gray-600 dark:text-gray-400"
-                                >the institution the Dharma jewel serves</span
+                                >the Heart among the four bodies</span
                             >
                         </li>
                         <li>
