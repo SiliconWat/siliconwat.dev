@@ -93,7 +93,9 @@ export class PageAbout extends LitElement {
                         is to make the transmission of values across a break in
                         the chain an engineering discipline rather than a hope —
                         teacher to student, generation to generation, and now
-                        human to machine.
+                        human to machine. What we make is meant to be given
+                        away, and what our tests show is published, whichever
+                        way they come out.
                     </p>
                     <p class="mb-4">
                         Theravāda is the method under test here, never a creed.
@@ -102,6 +104,17 @@ export class PageAbout extends LitElement {
                     </p>
                     <p class="mb-4">Public today:</p>
                     <ul class="list-disc pl-6 space-y-2">
+                        <li>
+                            <a
+                                href="https://huggingface.co/datasets/siliconwat/khmer-tipitaka-transcription"
+                                target="_blank"
+                                rel="noopener"
+                                class="text-orange-700 dark:text-orange-300 hover:underline cursor-pointer font-medium"
+                                >The Khmer Tipiṭaka, typed</a
+                            >: more than 50,000 pages of the Buddhist
+                            Institute's edition, the Pāli and its Khmer
+                            translation, in the public domain.
+                        </li>
                         <li>
                             <a
                                 href="https://github.com/SiliconWat/formal-abhidhamma"
@@ -221,10 +234,9 @@ export class PageAbout extends LitElement {
                         stone. Glass is SiO₂ is silicon: the building would be
                         literally made of its own meaning, transparent because
                         there is nothing to hide.
-                        The Cambodian kings of old used Angkor Wat to unify a
-                        territorial empire; Silicon Wat aims to unify Cambodia
-                        for the AI age, as a transparent civilization of
-                        voluntary participation.
+                        It is offered as
+                        homage and continuation: a Cambodian future continuous
+                        with a Cambodian past.
                     </p>
                     <p>
                         The satellite monasteries — the <em>Silica Wats</em> —
