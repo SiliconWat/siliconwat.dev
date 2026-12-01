@@ -1,0 +1,61 @@
+name: Build and deploy to Cloudflare Pages
+# siliconwat.dev (founder 2026-12-01: "please setup Automatic deploys"). Every push to main: build (check-brand → vite → pages-flat →
+# check-dist), deploy to the Pages project siliconwat-dev, then check that the custom host serves THIS build's entry asset.
+# A docs-only commit carries [skip ci]. Secrets: CLOUDFLARE_API_TOKEN (Account · Cloudflare Pages · Edit, made by the founder) ·
+# CLOUDFLARE_ACCOUNT_ID. A manual deploy still works from a checkout: npm run build && npx wrangler pages deploy (wrangler.toml).
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+concurrency:
+    group: pages-${{ github.ref }}
+    cancel-in-progress: false
+permissions:
+    contents: read
+jobs:
+    build_and_deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v6
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v6
+              with:
+                  node-version: "22"
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Build (check-brand · vite · pages-flat · check-dist)
+              run: npm run build
+
+            - name: Secrets present
+              env:
+                  HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+                  HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+              run: |
+                  [ "$HAS_TOKEN" = true ] || { echo "::error::CLOUDFLARE_API_TOKEN is not set on this repo (Account · Cloudflare Pages · Edit) — CLAUDE.md, Hosting"; exit 1; }
+                  [ "$HAS_ACCOUNT" = true ] || { echo "::error::CLOUDFLARE_ACCOUNT_ID is not set on this repo"; exit 1; }
+
+            - name: Deploy
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+              run: >-
+                  npx --yes wrangler@4 pages deploy dist --project-name siliconwat-dev --branch main
+                  --commit-hash "${{ github.sha }}" --commit-message "main @ ${{ github.sha }}"
+
+            # The deploy step exits 0 when the upload succeeds; what a visitor gets is the proof. The entry asset carries a content
+            # hash, so the custom host naming it means this build is the one served.
+            - name: The custom host serves this build
+              run: |
+                  set -u
+                  ASSET=$(grep -oE '/assets/main-[A-Za-z0-9_-]+\.js' dist/index.html | head -1)
+                  [ -n "$ASSET" ] || { echo "::error::no entry asset in dist/index.html"; exit 1; }
+                  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+                    if curl -s -m 15 "https://siliconwat.dev/?cb=${{ github.sha }}-$i" | grep -q "$ASSET"; then echo "siliconwat.dev serves $ASSET"; exit 0; fi
+                    sleep 10
+                  done
+                  echo "::error::siliconwat.dev does not serve $ASSET after 2 minutes"; exit 1
