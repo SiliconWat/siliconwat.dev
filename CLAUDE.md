@@ -1,6 +1,6 @@
 # CLAUDE.md — `siliconwat.dev`
 
-**Deploys to `siliconwat.dev`**, the Dharma jewel's site. ⭐ **A STATIC SITE since 2026-12-01** (roadmap A775(a), founder: *"make it live"*): three pages and no app, no login, no service worker. The landing is a 3D Silicon Wat drawn after Angkor Wat, in glass: a design, none of it built. The spec is in this repo's **codebase memory** (`spec-landing.md`), ⛔ never in this public repo; doctrine is in MA memory `project_silicon_wat` §two-landings-2026-12-01.
+**Deploys to `siliconwat.dev`** (Cloudflare Pages, by hand), the Dharma jewel's site. ⭐ **A STATIC SITE since 2026-12-01** (roadmap A775(a), founder: *"make it live"*): three pages and no app, no login, no service worker. The landing is a 3D Silicon Wat drawn after Angkor Wat, in glass: a design, none of it built. The spec is in this repo's **codebase memory** (`spec-landing.md`), ⛔ never in this public repo; doctrine is in MA memory `project_silicon_wat` §two-landings-2026-12-01.
 
 | file | what it is |
 |---|---|
@@ -16,13 +16,12 @@
 
 - `npm run dev` — Vite (port 60160)
 - `npm run build` — `prebuild` runs `scripts/check-brand.mjs` (the vendored brand layer still matches `brand.lock`), then `vite build`, `scripts/pages-flat.mjs`, then `scripts/check-dist.mjs`, which fails the build on: a page registering a service worker · a `sw.js` that is not the kill-switch · a page missing its charset, viewport, `[hidden]` rule, canonical or absolute `og:image` · the landing without exactly four steps or its scene · the words this page must never say · the Khmer word for a bank. Each check was seen to FAIL on a planted copy (2026-12-01).
-- `npm run preview`. A push to `main` deploys GitHub Pages; while DNS is on Firebase (above), the live site needs the manual Firebase deploy.
+- `npm run preview`. Deploy by hand: `npm run build && npx wrangler pages deploy` (Hosting, below); a push deploys nothing.
 
 ## Hosting
 
-⚠️ **IN TRANSITION (2026-12-01, founder: *"Move to GitHub Page"*).** `.github/workflows/pages.yml` builds and deploys every push to GitHub Pages (Pages from Actions; `static/CNAME` = `siliconwat.dev` rides into the artifact, `check-dist` refuses a build without it; `scripts/pages-flat.mjs` writes `about.html` so `/about` answers 200). The repo's Pages custom domain is `siliconwat.dev` (the org's `www.siliconwat.dev` stub had reserved the apex; its claim was released the same day, and GitHub still redirects `www` to the apex).
-⛔ **But the apex DNS is on FIREBASE** (one `A` → `199.36.158.100`): the first cutover (13:30–13:49 PST) put the four GitHub `A` records in, GitHub's certificate stayed at *dns_changed* (an https failure for every visitor who resolved to GitHub), and DNS was put back. Until the second attempt, **Firebase Hosting serves the site and is deployed BY HAND** (`firebase deploy --only hosting --project siliconwat-98373`, then `/deploy record`): the Firebase workflows are gone, so a push alone updates Pages, not the live site.
-⏳ Then: the second cutover, `firebase hosting:disable`, and the Firebase files out of this repo (founder 2026-12-01: *"deprecate the old app on Firebase"*). The domain is verified at the SiliconWat org (`_github-pages-challenge-siliconwat`).
+**Cloudflare Pages**, project `siliconwat-dev` (founder 2026-12-01: *"Cloudflare Pages instead"*, after GitHub Pages' certificate stalled on the first cutover). **Direct upload, a MANUAL lane: nothing deploys on a push.** `npm run build && npx wrangler pages deploy` from this folder (`wrangler.toml`: `pages_build_output_dir = "dist"`), then `/deploy verify` + `record`. The apex is a proxied `CNAME` → `siliconwat-dev.pages.dev` on the Cloudflare zone, the custom domain attached to the project; the zone holds **no Worker routes** (read 2026-12-01; ⛔ read them again before any record changes). `static/_headers` caches the hashed `/assets/` for a year; `scripts/pages-flat.mjs` writes `about.html` so `/about` answers 200, not a redirect; `check-dist` refuses a build without either.
+⛔ **Firebase is RETIRED here** (founder 2026-12-01: *"deprecate the old app on Firebase"*): no Firebase file, workflow or function in this repo; project `siliconwat-98373` has its hosting disabled and keeps only what the old app left (18 Auth accounts, the `events` collection); closing the project is the founder's. ⛔ GitHub Pages is off for this repo; `www.siliconwat.dev` is the separate stub repo that redirects to the apex.
 
 ## Words
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// GitHub Pages answers /about with a 301 to /about/ unless about.html exists; the canonical is /about. So every
+// A static host answers /about with a redirect to /about/ unless about.html exists (GitHub Pages and Cloudflare Pages alike); the canonical is /about. So every
 // <dir>/index.html in dist/ (but the root's) is also written as <dir>.html: /about and /about/ both answer 200, same bytes.
 import { readdirSync, statSync, copyFileSync, existsSync } from "node:fs";
 import { join } from "node:path";

@@ -4,4 +4,4 @@ dist
 .firebase
 functions/lib
 *.log
-*.DS_Store
+*.DS_Store.wrangler/

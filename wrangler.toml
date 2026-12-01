@@ -1,0 +1,7 @@
+# siliconwat.dev on Cloudflare Pages (founder 2026-12-01: "Cloudflare Pages instead"). Direct upload from a local build:
+#   npm run build && npx wrangler pages deploy        (/deploy derives this lane from pages_build_output_dir)
+# Nothing deploys on a push. The custom domain siliconwat.dev is attached to the project; the apex is a proxied CNAME to
+# siliconwat-dev.pages.dev on the Cloudflare zone, which holds no Worker routes (read 2026-12-01).
+name = "siliconwat-dev"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
