@@ -1,0 +1,66 @@
+name: Deploy to GitHub Pages
+
+# siliconwat.dev is a static site on GitHub Pages since 2026-12-01 (founder: "Move to GitHub Page"), Pages from Actions,
+# a push to main deploys. Adapted from ocr.siliconwat.dev's workflow (its CNAME and re-run lessons kept).
+# ⚠️ CNAME lives in static/, so the build copies it into dist/. A CNAME outside the uploaded artifact is silently ignored and
+# the custom domain unmaps on the next deploy; scripts/check-dist.mjs (run by npm run build) refuses a build without it.
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+    actions: write # delete stale github-pages artifacts so re-runs stay safe
+
+concurrency:
+    group: pages
+    cancel-in-progress: false
+
+jobs:
+    deploy:
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v6
+
+            - name: Setup Node
+              uses: actions/setup-node@v6
+              with:
+                  node-version: 22
+
+            # npm run build = check-brand (prebuild) → vite build → pages-flat → check-dist
+            - name: Build
+              run: npm ci && npm run build
+
+            - name: Setup Pages
+              uses: actions/configure-pages@v6
+
+            - name: Clear stale Pages artifact (safe re-runs)
+              uses: actions/github-script@v8
+              with:
+                  script: |
+                      const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                        owner: context.repo.owner, repo: context.repo.repo, run_id: context.runId,
+                      });
+                      for (const artifact of data.artifacts) {
+                        if (artifact.name === 'github-pages') {
+                          core.info(`Deleting stale artifact ${artifact.id}`);
+                          await github.rest.actions.deleteArtifact({ owner: context.repo.owner, repo: context.repo.repo, artifact_id: artifact.id });
+                        }
+                      }
+
+            - name: Upload artifact
+              uses: actions/upload-pages-artifact@v5
+              with:
+                  path: dist
+
+            - name: Deploy
+              id: deployment
+              uses: actions/deploy-pages@v5

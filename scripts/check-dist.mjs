@@ -4,6 +4,7 @@
 //  2. every page owns its head: charset, viewport, the [hidden] rule, a canonical, an ABSOLUTE og:image (Default 8)
 //  3. the landing has its four beats and loads the scene
 //  4. the words the landing must never say, and in Khmer never the word for a bank
+//  5. GitHub Pages: dist/CNAME is siliconwat.dev, and /about has its about.html
 // Run against a deliberately broken copy once (the README says how) before trusting a green run.
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -31,6 +32,9 @@ for (const p of pages) {
   if (/ធនាគារ/.test(s)) bad.push(`${p}: the Khmer word for a bank`);
 }
 
+// GitHub Pages: the custom domain survives only if CNAME is inside the uploaded artifact; /about answers without a redirect
+if (!existsSync(join(dist, "CNAME")) || read(join(dist, "CNAME")).trim() !== "siliconwat.dev") bad.push("dist/CNAME: missing or not siliconwat.dev (the domain would unmap)");
+if (!existsSync(join(dist, "about.html"))) bad.push("dist/about.html: missing (/about would 301 to /about/ on Pages)");
 const landing = existsSync(pages[0]) ? read(pages[0]) : "";
 if ((landing.match(/data-beat="\d"/g) || []).length !== 4) bad.push("index.html: not exactly four beats");
 if (!/<script type="module"[^>]*src="\/assets\/[^"]+\.js"/.test(landing)) bad.push("index.html: the scene module is not loaded");
