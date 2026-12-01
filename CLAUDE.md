@@ -16,12 +16,13 @@
 
 - `npm run dev` — Vite (port 60160)
 - `npm run build` — `prebuild` runs `scripts/check-brand.mjs` (the vendored brand layer still matches `brand.lock`), then `vite build`, `scripts/pages-flat.mjs`, then `scripts/check-dist.mjs`, which fails the build on: a page registering a service worker · a `sw.js` that is not the kill-switch · a page missing its charset, viewport, `[hidden]` rule, canonical or absolute `og:image` · the landing without exactly four steps or its scene · the words this page must never say · the Khmer word for a bank. Each check was seen to FAIL on a planted copy (2026-12-01).
-- `npm run preview`. There is no deploy command: a push to `main` deploys.
+- `npm run preview`. A push to `main` deploys GitHub Pages; while DNS is on Firebase (above), the live site needs the manual Firebase deploy.
 
 ## Hosting
 
-**GitHub Pages** since 2026-12-01 (founder: *"Move to GitHub Page"*): Pages from Actions, `.github/workflows/pages.yml` deploys every push to `main` (`npm ci && npm run build`, then the `dist/` artifact). `static/CNAME` = `siliconwat.dev` rides into the artifact (⛔ without it the domain unmaps on the next deploy; `check-dist` refuses a build without it), and `scripts/pages-flat.mjs` writes `about.html` beside `about/index.html` so `/about` answers 200, not a 301. Apex DNS on Cloudflare: four `A` records to GitHub, DNS only. The domain is verified at the SiliconWat org (`_github-pages-challenge-siliconwat`).
-⛔ **Firebase is DEPRECATED here** (founder 2026-12-01: *"deprecate the old app on Firebase"*): no Firebase workflow, config or code in this repo; project `siliconwat-98373` keeps only what the old app left (Auth accounts, the `events` collection), its hosting disabled.
+⚠️ **IN TRANSITION (2026-12-01, founder: *"Move to GitHub Page"*).** `.github/workflows/pages.yml` builds and deploys every push to GitHub Pages (Pages from Actions; `static/CNAME` = `siliconwat.dev` rides into the artifact, `check-dist` refuses a build without it; `scripts/pages-flat.mjs` writes `about.html` so `/about` answers 200). The repo's Pages custom domain is `siliconwat.dev` (the org's `www.siliconwat.dev` stub had reserved the apex; its claim was released the same day, and GitHub still redirects `www` to the apex).
+⛔ **But the apex DNS is on FIREBASE** (one `A` → `199.36.158.100`): the first cutover (13:30–13:49 PST) put the four GitHub `A` records in, GitHub's certificate stayed at *dns_changed* (an https failure for every visitor who resolved to GitHub), and DNS was put back. Until the second attempt, **Firebase Hosting serves the site and is deployed BY HAND** (`firebase deploy --only hosting --project siliconwat-98373`, then `/deploy record`): the Firebase workflows are gone, so a push alone updates Pages, not the live site.
+⏳ Then: the second cutover, `firebase hosting:disable`, and the Firebase files out of this repo (founder 2026-12-01: *"deprecate the old app on Firebase"*). The domain is verified at the SiliconWat org (`_github-pages-challenge-siliconwat`).
 
 ## Words
 
