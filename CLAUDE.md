@@ -1,32 +1,34 @@
 # CLAUDE.md — `siliconwat.dev`
 
-**Deploys to `siliconwat.dev`** (repo renamed from `buddha.siliconwat.dev` 2026-10-25; the `buddha.` host is retired) (Dharma TLD — Khmer Tipiṭaka transcription + alignment work). Lit + Vite + Tailwind v4 + Firebase. SEO stack: build-time per-route prerender (`scripts/prerender-meta.mjs`), `src/seo.ts`, static robots/sitemap/IndexNow key, 3 SEO workflows (indexnow / google-sitemap / snapshot).
+**Deploys to `siliconwat.dev`**, the Dharma jewel's site. ⭐ **A STATIC SITE since 2026-12-01** (roadmap A775(a), founder: *"make it live"*): three pages and no app, no login, no service worker. The landing is a 3D Silicon Wat drawn after Angkor Wat, in glass: a design, none of it built. The spec is in this repo's **codebase memory** (`spec-landing.md`), ⛔ never in this public repo; doctrine is in MA memory `project_silicon_wat` §two-landings-2026-12-01.
 
-Project-wide context (Three-Jewels architecture, Tipiṭaka alignment, stack conventions, hard constraints) lives in the **root** `MA/CLAUDE.md` and project-wide memory (`project_silicon_wat.md`, `project_tipitaka_alignment.md`). No codebase memory dir yet.
+| file | what it is |
+|---|---|
+| `src/index.html` | the landing: four scroll steps (the plan in lines of light · glass from the west causeway · inside the central tower, a column of pages · first light), the four cards of the work under way, the Three Jewels, the footer. Each step carries its drawn still, shown instead of the 3D under reduced motion, Save-Data or no WebGL2 |
+| `src/scene.js` | the 3D scene, built in code from Angkor Wat's plan proportions (three.js **0.187.0, pinned exactly**). It reads its colors from `site.css` (`--scene-*`), never its own. `?debug` · `?stills` · `?beat=N` · `?lang=km` |
+| `src/about/index.html` | the 2026-11-23 essay (brought to canon that evening), moved into the new frame unchanged; English only for now, and the Khmer view says so |
+| `src/404.html` | what an old address (`/login`, `/settings`, `/3/…`) now gets |
+| `src/site.css` | the one stylesheet: Tailwind v4 with its sources NAMED, the vendored brand layer (`src/brand/tokens.css`), and this surface's own values in ONE block |
+| `src/site.js` | language (`?lang=` → stored → `navigator.language` → timezone), theme (footer: system · light · dark), share |
+| `static/sw.js` | ⛔ the KILL-SWITCH for the old app's service worker: it drops every cache, unregisters and reloads. Never replace it with a real worker |
 
 ## Commands
 
-- `npm start` / `npm run dev` — Vite dev server (port 60160)
-- `npm run build` — `vite build` + per-route SEO prerender to `dist/`
-- `npm run preview` — preview the production build (port 60160)
-- `npm run emulators` — build + Firebase emulators (UI on :4003)
-- `npm run deploy` — build + deploy to Firebase Hosting
-- `npm run ports` — kill emulator ports
+- `npm run dev` — Vite (port 60160)
+- `npm run build` — `prebuild` runs `scripts/check-brand.mjs` (the vendored brand layer still matches `brand.lock`), then `vite build`, then `scripts/check-dist.mjs`, which fails the build on: a page registering a service worker · a `sw.js` that is not the kill-switch · a page missing its charset, viewport, `[hidden]` rule, canonical or absolute `og:image` · the landing without exactly four steps or its scene · the words this page must never say · the Khmer word for a bank. Each check was seen to FAIL on a planted copy (2026-12-01).
+- `npm run preview` · `npm run deploy` (build + `firebase deploy --only hosting`)
 
-Functions: `cd functions && npm run build` / `npm run deploy`.
+## Hosting
 
-## Firebase
+**Firebase Hosting**, project `siliconwat-98373`, deployed by `.github/workflows/firebase-hosting-merge.yml` on every push to `main`; `trailingSlash: false`, no rewrites (an unknown path gets `404.html`). ⏳ **GitHub Pages at cutover** (founder 2026-12-01, the spec's hosting row): a DNS change on the apex, done as its own step so a certificate delay cannot take the site down.
+⚠️ **Left on the Firebase project, untouched by this rebuild:** `functions/` (the old `/3/**` link-preview function), `firestore.rules`, `storage.rules`, the `events` collection and 18 Auth accounts from the old app. Nothing here uses them; removing them is its own decision.
 
-- Project: `siliconwat-98373`, region: `asia-southeast1`
-- Emulator ports: Auth :9093, Firestore :8083, Storage :9193, Functions :5004, Hosting :5003
-- Auth: passwordless email link
-- Hosting rewrites: `/3/**` → `linkPreview` function (OG tags), `**` → `/index.html` (SPA)
+## Words
+
+- English and Khmer on every page, the Khmer **our draft and marked** until a native reader approves it (`/khmer-review`). ⛔ The disclosure lines (*operated by…*, *visits are counted…*) stay English in both languages until then.
+- The footer's founder line on a Silicon Wat site: *Thon Ly is the Founder · Miss Aquarius℠ Titleholder is the Reciter* (founder 2026-12-01). ⛔ Never *Miss Aquarius℠ is the CEO* here (#65).
+- The must-fire guards on what the page may say are in this repo's codebase memory (`landing-3d-silicon-wat.md`).
 
 ## Analytics
 
-`static/analytics.js` (served at `/analytics.js`, loaded from `src/index.html`) runs two beacons,
-both no-op'd on localhost: **Cloudflare Web Analytics** (this zone's own token) **+** a HeartBank
-first-party beacon POSTing `page_view`/`link_click` to `https://thonly.org/api/track`. SPA-aware —
-`page_view` fires on first load **and** on every client-side route change (patches the History API
-`pushState`/`replaceState` + `popstate`, de-duped on path). Replaced the prior inline Cloudflare
-beacon (2026-07-21).
+`static/analytics.js` (served at `/analytics.js`, loaded from every page) runs two beacons, both no-op'd on localhost: **Cloudflare Web Analytics** (this zone's own token) **+** a HeartBank first-party beacon POSTing `page_view`/`link_click` to `https://thonly.org/api/track`. The footer says visits are counted without cookies.

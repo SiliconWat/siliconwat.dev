@@ -1,51 +1,24 @@
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
-import { VitePWA } from "vite-plugin-pwa";
 
-// Lit + Tailwind v4 + Firebase SPA, served via Firebase Hosting.
-// - root="src" matches the existing layout (src/index.html as entry).
-// - publicDir="../static" copies static/* to dist/ verbatim — robots, sitemap,
-//   IndexNow key, /assets/*.
-// - Build output goes to <repo>/dist for Firebase Hosting's public dir.
-// - The postbuild prerender step (scripts/prerender-meta.mjs) reads
-//   dist/index.html + dist/sitemap.xml and writes per-route HTML; it runs
-//   from package.json's "build" after `vite build`.
-// - vite-plugin-pwa (injectManifest) builds src/sw.ts into dist/sw.js: it
-//   precaches the app shell for offline use AND carries the Firebase Cloud
-//   Messaging background handler, so a single SW controls scope "/". The web
-//   manifest stays the existing static/assets/site.webmanifest (manifest:
-//   false), already linked from index.html.
-
+// siliconwat.dev: a static site, three pages, no app (A775(a), founder 2026-12-01).
+// - root="src": the pages are src/index.html, src/about/index.html and src/404.html.
+// - publicDir="../static": copied verbatim (robots, sitemap, IndexNow key, analytics.js, icons, og.png, the kill-switch sw.js).
+// - The 3D scene (src/scene.js, three.js) is a module of the landing only.
+// ⛔ No service worker, ever (scripts/check-dist.mjs): static/sw.js is the kill-switch for the old app's.
 export default defineConfig({
     root: "src",
     publicDir: "../static",
-    plugins: [
-        tailwindcss(),
-        VitePWA({
-            strategies: "injectManifest",
-            srcDir: ".",
-            filename: "sw.ts",
-            registerType: "prompt",
-            injectRegister: false,
-            manifest: false,
-            injectManifest: {
-                globPatterns: ["**/*.{js,css,html,woff2}"],
-                maximumFileSizeToCacheInBytes: 5 * 1024 * 1024
-            },
-            devOptions: { enabled: false, type: "module" }
-        })
-    ],
+    plugins: [tailwindcss()],
     build: {
         outDir: "../dist",
         emptyOutDir: true,
-        target: "es2021"
+        target: ["es2020", "safari16"],
+        chunkSizeWarningLimit: 700, // the scene module is three.js, ~148 kB gzipped, on purpose
+        rollupOptions: {
+            input: { main: "src/index.html", about: "src/about/index.html", notfound: "src/404.html" }
+        }
     },
-    server: {
-        port: 60160,
-        host: true
-    },
-    preview: {
-        port: 60160,
-        host: true
-    }
+    server: { port: 60160, host: true },
+    preview: { port: 60160, host: true }
 });
