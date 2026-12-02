@@ -40,6 +40,7 @@ html.km body { font-family: var(--font-sans), var(--font-khmer); line-height: 1.
 .t-km { display: none }
 html.km .t-en { display: none }
 html.km .t-km { display: inline }
+html.km article.t-km { display: block } /* the about essay in Khmer (2026-12-02): a block, never the inline the spans get */
 a { color: inherit }
 .sm { font-size: .6em; vertical-align: .55em; line-height: 0; margin-left: .03em }
 
