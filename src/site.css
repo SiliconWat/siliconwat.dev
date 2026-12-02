@@ -51,7 +51,7 @@ a { color: inherit }
 .bar .wm { font-weight: 600; letter-spacing: -.01em; white-space: nowrap; text-decoration: none }
 .hr { display: flex; align-items: center; gap: 8px }
 .seg { display: inline-flex; border: 1px solid color-mix(in oklab, currentColor 30%, transparent); border-radius: 999px; padding: 2px; font-size: 12.5px }
-.seg button { font: inherit; color: inherit; background: none; border: 0; border-radius: 999px; padding: 4px 11px; cursor: pointer; opacity: .72 }
+.seg button { font: inherit; color: inherit; background: none; border: 0; border-radius: 999px; padding: 4px 11px; cursor: pointer } /* full ink: a dimmed button failed AA (2.6–4.2:1 on siliconwat.org's survey) */
 .seg button[aria-pressed="true"] { background: currentColor; opacity: 1 }
 .seg button[aria-pressed="true"] b { color: var(--scene-night); font-weight: 500 }
 .panel .seg button[aria-pressed="true"] b { color: var(--bg) }
@@ -91,8 +91,8 @@ html.km .panel h2 { font-size: 19px; line-height: 1.6 }
 .card blockquote { margin: 0 0 8px; color: var(--ink); font-size: 14.5px; border-left: 3px solid var(--edge); padding-left: 10px }
 .chip { display: inline-block; font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--line-strong);
   border-radius: 999px; padding: 1px 8px; color: var(--ink-dim); margin-top: 10px }
-.go { display: block; font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 10px; text-decoration: none }
-.url { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); overflow-wrap: anywhere }
+.go { display: block; font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 8px; padding: 3px 0; text-decoration: none } /* ≥ 24 px tall (WCAG 2.5.8) */
+.url { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-dim); overflow-wrap: anywhere } /* ink-faint failed AA (3.1:1) */
 .jewel { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); text-decoration: none }
 .jewel:first-of-type { border-top: 0 }
 .jewel b { font-size: 15.5px }
@@ -110,6 +110,7 @@ footer p { margin: 0 auto 6px }
 
 /* the about page and the 404: prose on the panel */
 body.page { background: var(--bg); color: var(--ink) }
+body.page .bar { background: var(--scene-night) } /* opaque on the light pages: the see-through bar failed AA there */
 body.page main { padding-top: 64px }
 html.km body.page main { padding-top: 104px } /* the Khmer draft notice makes the header taller */
 .prose { max-width: 42rem; margin: 0 auto; padding: 28px 20px 8px; line-height: 1.7 }
@@ -121,7 +122,8 @@ html.km body.page main { padding-top: 104px } /* the Khmer draft notice makes th
 .prose p { margin: 0 0 14px }
 .prose ul { padding-left: 1.2em; margin: 0 0 14px }
 .prose li { margin: 0 0 6px }
-.prose a { color: var(--accent); text-underline-offset: 2px }
+.prose ul a { display: inline-block; padding: 2px 0 } /* a list link stands alone: ≥ 24 px tall (WCAG 2.5.8) */
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px } /* never by color alone */
 .prose strong { color: var(--ink) }
 .notice { max-width: 42rem; margin: 0 auto; padding: 0 20px; font-size: 13px; color: var(--ink-dim) }
 
