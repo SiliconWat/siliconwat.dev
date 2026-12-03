@@ -44,6 +44,26 @@ const draft = {
   },
 };
 
+// the privacy policy (/privacy/, MA A775(d)): legal text, shown ONLY in English until counsel and a native reader approve a Khmer
+// version (legal.333.eco SPEC §5), so it waits here for the readers to translate later; never applied. Read from legal/privacy.md
+// piece by piece with the vendored generator's own splitter (scripts/legal-pages.mjs), so the pieces are the ones the page shows.
+const { docPieces } = await import(join(ROOT, "scripts", "legal-pages.mjs"));
+const { mdToText } = await import(join(ROOT, "scripts", "md-to-html.mjs"));
+const { createHash } = await import("node:crypto");
+const privacy = {
+  group: ["Waiting · the privacy policy (/privacy/), in English only until it has a Khmer version",
+    "កំពុងរង់ចាំ · គោលការណ៍ឯកជនភាព (/privacy/) ជាភាសាអង់គ្លេសតែប៉ុណ្ណោះ រហូតដល់មានកំណែជាភាសាខ្មែរ"],
+  waiting: true,
+  read(root) {
+    const md = readFileSync(join(root, "legal", "privacy.md"), "utf8");
+    const seen = new Set();
+    return docPieces(md).filter((p) => !/^#\s/.test(p.trim()))   // its title is the footer link's words, already an entry
+      .map((p) => mdToText(p.trim()).replace(/\s+/g, " ").trim()).filter((t) => t && !seen.has(t) && seen.add(t))
+      .map((en) => ({ key: `privacy:${createHash("sha256").update(en).digest("hex").slice(0, 8)}`, en, km: null,
+        note: "the privacy policy, /privacy/ (legal text: English only for now)", note_km: "គោលការណ៍ឯកជនភាព /privacy/ (អត្ថបទច្បាប់៖ ជាភាសាអង់គ្លេសតែប៉ុណ្ណោះសម្រាប់ពេលនេះ)" }));
+  },
+};
+
 export const cfg = {
   root: ROOT,
   surface: "siliconwat.dev",
@@ -58,7 +78,7 @@ export const cfg = {
     { id: "about", name: "About (/about)", name_km: "អំពី (/about)", en: "src/about/index.html", km: null },
     { id: "404", name: "A page that is not here", name_km: "ទំព័រដែលមិនមាន", en: "src/404.html", km: null },
   ],
-  extra: [draft],   // no /km page: the landing's head is shown in English only, so it is in the waiting group
+  extra: [draft, privacy],   // no /km page: the landing's head is shown in English only, so it is in the waiting group
   unmarked: {
     group: ["Waiting · the footer's notices, read aloud, tab titles and link previews (shown in English until translated)",
       "កំពុងរង់ចាំ · សេចក្តីជូនដំណឹងនៅបាតទំព័រ អត្ថបទអានឮៗ ចំណងជើងផ្ទាំង និងការចែករំលែកតំណ (បង្ហាញជាភាសាអង់គ្លេស រហូតដល់មានការបកប្រែ)"],

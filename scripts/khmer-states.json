@@ -42,6 +42,12 @@
    "ready": "main",
    "eval": "const d=document.querySelector('.draft'); if (d) { const [en, km] = d.textContent.split(' · '); d.textContent = en + ' · '; const s = document.createElement('span'); s.textContent = km; d.appendChild(s); }",
    "settle": 800
+  },
+  {
+   "id": "privacy",
+   "url": "/privacy/",
+   "ready": "main",
+   "settle": 1000
   }
  ]
 }
