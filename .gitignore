@@ -5,3 +5,5 @@ dist
 functions/lib
 *.log
 *.DS_Store.wrangler/
+# the Khmer review's export (/khmer-review): never committed
+staging

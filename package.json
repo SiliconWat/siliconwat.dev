@@ -10,7 +10,10 @@
         "start": "vite",
         "prebuild": "node scripts/check-brand.mjs",
         "build": "vite build && node scripts/pages-flat.mjs && node scripts/check-dist.mjs",
-        "preview": "vite preview"
+        "preview": "vite preview",
+        "khmer-strings": "node scripts/khmer-strings.mjs",
+        "khmer-apply": "node scripts/khmer-strings.mjs apply",
+        "khmer-capture": "node scripts/khmer-capture.mjs"
     },
     "dependencies": {
         "three": "0.187.0"

@@ -1,0 +1,47 @@
+{
+ "about": "The screens the Khmer review's screenshots are taken from (npm run khmer-capture → /khmer-review capture): the LOCAL build of this static site (dist/, served on a free port of 127.0.0.1; khmer-capture writes the base), in Khmer, most typical first — the FIRST screen that shows an entry keeps it. The landing is read with ?stills: the four drawn steps and every caption, with no WebGL. Two screens are staged, never seen that way by a visitor: the 'link copied' message shown without pressing Share, and the draft notice's Khmer half wrapped in a span of its own so it can be boxed (the same words a visitor sees).",
+ "base": "http://127.0.0.1:0",
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "stamp": {
+  "register": "M-0025",
+  "rights": "reserved",
+  "disclosure": "https://demo.siliconwat.dev/khmer/siliconwat.dev/"
+ },
+ "states": [
+  {
+   "id": "home",
+   "url": "/?lang=km&stills",
+   "ready": "main",
+   "settle": 2000
+  },
+  {
+   "id": "about",
+   "url": "/about/?lang=km",
+   "ready": "main",
+   "settle": 1500
+  },
+  {
+   "id": "not-found",
+   "url": "/404.html?lang=km",
+   "ready": "main",
+   "settle": 1200
+  },
+  {
+   "id": "link-copied",
+   "url": "/?lang=km&stills",
+   "ready": "main",
+   "eval": "const t=document.getElementById('toast'); if (t) t.hidden=false",
+   "settle": 800
+  },
+  {
+   "id": "draft-notice",
+   "url": "/?lang=km&stills",
+   "ready": "main",
+   "eval": "const d=document.querySelector('.draft'); if (d) { const [en, km] = d.textContent.split(' · '); d.textContent = en + ' · '; const s = document.createElement('span'); s.textContent = km; d.appendChild(s); }",
+   "settle": 800
+  }
+ ]
+}
