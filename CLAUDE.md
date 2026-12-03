@@ -6,16 +6,17 @@
 |---|---|
 | `src/index.html` | the landing: four scroll steps (the plan in lines of light · glass from the west causeway · inside the central tower, a column of pages · first light), the four cards of the work under way, the Three Jewels, the footer. Each step carries its drawn still, shown instead of the 3D under reduced motion, Save-Data or no WebGL2 |
 | `src/scene.js` | the 3D scene, built in code from Angkor Wat's plan proportions (three.js **0.187.0, pinned exactly**). It reads its colors from `site.css` (`--scene-*`), never its own. `?debug` · `?stills` · `?beat=N` · `?lang=km` |
-| `src/about/index.html` | the 2026-11-23 essay (brought to canon that evening), moved into the new frame unchanged; English only for now, and the Khmer view says so |
+| `src/about/index.html` | the 2026-11-23 essay, brought current 2026-12-02, English and Khmer (two `<article>`s swapped by the toggle; the Khmer our draft, marked) |
 | `src/404.html` | what an old address (`/login`, `/settings`, `/3/…`) now gets |
 | `src/site.css` | the one stylesheet: Tailwind v4 with its sources NAMED, the vendored brand layer (`src/brand/tokens.css`), and this surface's own values in ONE block |
 | `src/site.js` | language (`?lang=` → stored → `navigator.language` → timezone), theme (footer: system · light · dark), share |
 | `static/sw.js` | ⛔ the KILL-SWITCH for the old app's service worker: it drops every cache, unregisters and reloads. Never replace it with a real worker |
+| `legal/privacy.md` | the privacy policy (MA A775(d); founder 2026-12-02: *"yes to the privacy pages"*), English only (legal text). The build renders it to `/privacy/` with the vendored `scripts/legal-pages.mjs` + `md-to-html.mjs` in legal.333.eco's ruled frame (draft band, AI line, the line to every version), and legal.333.eco publishes and timestamps each version at `legal.333.eco/siliconwat.dev/privacy/`. A change: edit the markdown with a new date line, deploy, then release there (`/build` Default 24). ⛔ Never edit `scripts/legal-pages.mjs`, `scripts/md-to-html.mjs`, `scripts/check-clauses.mjs` or `legal/clauses.json` here: re-vendor from legal.333.eco |
 
 ## Commands
 
 - `npm run dev` — Vite (port 60160)
-- `npm run build` — `prebuild` runs `scripts/check-brand.mjs` (the vendored brand layer still matches `brand.lock`), then `vite build`, `scripts/pages-flat.mjs`, then `scripts/check-dist.mjs`, which fails the build on: a page registering a service worker · a `sw.js` that is not the kill-switch · a page missing its charset, viewport, `[hidden]` rule, canonical or absolute `og:image` · the landing without exactly four steps or its scene · the words this page must never say · the Khmer word for a bank. Each check was seen to FAIL on a planted copy (2026-12-01).
+- `npm run build` — `prebuild` runs `scripts/check-brand.mjs` (the vendored brand layer still matches `brand.lock`) and `scripts/check-clauses.mjs` (the vendored clauses match their lock), then `vite build`, `scripts/legal-pages.mjs` (`/privacy/`, which also checks every piece of the text is on its page and that a planted change is seen), `scripts/pages-flat.mjs`, then `scripts/check-dist.mjs`, which fails the build on: a page registering a service worker · a `sw.js` that is not the kill-switch · a page missing its charset, viewport, `[hidden]` rule, canonical or absolute `og:image` · the landing without exactly four steps or its scene · the words this page must never say · the Khmer word for a bank · a footer without its `/privacy/` link · the privacy page without its head, the draft band and AI line as `legal/clauses.json` words them, its line to every version, or with another link or a barred word (⚠️ the ruled AI line, *Drafted with Miss Aquarius℠, an AI*, is lifted out before the words are read, on that page only). Each check was seen to FAIL on a planted copy (2026-12-01; the privacy rules 2026-12-02, 10 plants).
 - `npm run preview`. A push to `main` deploys (Hosting, below).
 
 ## Hosting

@@ -8,8 +8,8 @@
     "scripts": {
         "dev": "vite",
         "start": "vite",
-        "prebuild": "node scripts/check-brand.mjs",
-        "build": "vite build && node scripts/pages-flat.mjs && node scripts/check-dist.mjs",
+        "prebuild": "node scripts/check-brand.mjs && node scripts/check-clauses.mjs",
+        "build": "vite build && node scripts/legal-pages.mjs --host siliconwat.dev --pages dist --docs privacy --script /analytics.js && node scripts/pages-flat.mjs && node scripts/check-dist.mjs",
         "preview": "vite preview",
         "khmer-strings": "node scripts/khmer-strings.mjs",
         "khmer-apply": "node scripts/khmer-strings.mjs apply",
