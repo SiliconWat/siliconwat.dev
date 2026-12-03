@@ -5,7 +5,7 @@
 // The skill turns it into the review page on demo.siliconwat.dev.
 //
 //   npm run khmer-strings        → staging/khmer-strings.json   (staging/ is ignored by git; never in the site's build)
-//   npm run khmer-apply <pulled.json> [--dry]
+//   npm run khmer-apply -- <pulled.json> [--dry]   (⚠️ the `--`: without it npm keeps --dry for itself; it is read from npm's env too)
 //        writes approved Khmer into src/about/index.html, src/404.html and the draft notice. ⛔ The landing's words
 //        are written FIRST in demo.siliconwat.dev's build-landing.py, then by hand here: for those the apply names the hand edit
 //        and writes nothing. The waiting group (shown only in English today) is never applied.
@@ -23,18 +23,18 @@ const cls = (el, c) => (el?.attrs?.find((a) => a.name === "class")?.value ?? "")
 
 // the draft notice under the title on every page: one text, "English · Khmer"
 const DRAFT = /(<div class="draft">|<p class="draftnote">)([^<]*?) · ([^<]*?)(<\/div>|<\/p>)/g;
-const pagesHtml = () => { const out = []; const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html")) out.push(p); } }; walk(join(ROOT, "src")); return out; };
+const pagesHtml = (root) => { const out = []; const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f.endsWith(".html")) out.push(p); } }; walk(join(root, "src")); return out; };
 const draft = {
   group: ["The draft notice, at the top of every page", "សេចក្តីជូនដំណឹងអំពីសេចក្តីព្រាង នៅខាងលើគ្រប់ទំព័រ"],
-  read() {
-    const m = [...readFileSync(join(ROOT, "src/index.html"), "utf8").matchAll(DRAFT)][0];
+  read(root) {
+    const m = [...readFileSync(join(root, "src/index.html"), "utf8").matchAll(DRAFT)][0];
     if (!m) throw new Error("src/index.html: no draft notice");
     return [{ key: "draft-notice", en: decode(m[2]), km: decode(m[3]), note: "under the title, on every page", note_km: "ក្រោមចំណងជើង លើគ្រប់ទំព័រ" }];
   },
   write(root, key, newKm, dry) {
     if (key !== "draft-notice") return false;
     let n = 0;
-    for (const f of pagesHtml()) {
+    for (const f of pagesHtml(root)) {
       const src = readFileSync(f, "utf8");
       const out = src.replace(DRAFT, (all, a, en, km, b) => { n++; return `${a}${en} · ${encodeText(newKm)}${b}`; });
       if (out !== src && !dry) writeFileSync(f, out);
@@ -67,5 +67,6 @@ export const cfg = {
 };
 
 const args = process.argv.slice(2);
-if (args[0] === "apply") apply(cfg, JSON.parse(readFileSync(args[1], "utf8")), args.includes("--dry"));
+// --dry, or npm_config_dry_run when npm took `--dry` for itself (it expands it to its own dry-run) (2026-12-02: `npm run khmer-apply <file> --dry` WROTE the pages)
+if (args[0] === "apply") apply(cfg, JSON.parse(readFileSync(args[1], "utf8")), args.includes("--dry") || process.env.npm_config_dry_run === "true");
 else strings(cfg);
