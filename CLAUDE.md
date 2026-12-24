@@ -27,7 +27,7 @@
 ## Words
 
 - English and Khmer on every page, the Khmer **our draft and marked** until a native reader approves it (`/khmer-review`). ⛔ The disclosure lines (*operated by…*, *visits are counted…*) stay English in both languages until then.
-- The footer's founder line on a Silicon Wat site: *Thon Ly is the Founder · Miss Aquarius℠ Titleholder is the Reciter* (founder 2026-12-01). ⛔ Never *Miss Aquarius℠ is the CEO* here (#65).
+- The footer's founder line on a Silicon Wat site: *Thon Ly is the Founder · Miss Aquarius℠ Titleholder is the Reciter* (founder 2026-12-01). The link covers only *Miss Aquarius*, never the ℠ or *Titleholder* (2026-12-24). ⛔ Never *Miss Aquarius℠ is the CEO* here (#65).
 - The must-fire guards on what the page may say are in this repo's codebase memory (`landing-3d-silicon-wat.md`).
 
 ## Analytics
